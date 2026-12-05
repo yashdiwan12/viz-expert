@@ -1,0 +1,33 @@
+stencil,name,area_px,status,confidence,score,ncc_score,texture_std,structural,reason
+1,Side cover 2,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+2,Side cover-1,544035,PRESENT,low,1.0,0.359,10.29,True,large panel: judged on structural match only
+3,Large_washer-2,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+4,Large_washer-3,14,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 14px visible in CAD view (< 500)
+5,Large_washer-4,8,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 8px visible in CAD view (< 500)
+6,Large_washer-5,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+7,Large_washer-1,16,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 16px visible in CAD view (< 500)
+8,Small_Washer_2,44,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 44px visible in CAD view (< 500)
+9,Small_Washer_1,46,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 46px visible in CAD view (< 500)
+10,Nuts_M10_5,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+11,Nuts_M10_4,4,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 4px visible in CAD view (< 500)
+12,Nuts_M10_3,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+13,Nuts_M10_2,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+14,Nuts_M10_1,25,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 25px visible in CAD view (< 500)
+15,Bolts_M10_5,4069,UNCERTAIN,high,0.146,0.069,34.71,False,
+16,Bolts_M10_4,23,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 23px visible in CAD view (< 500)
+17,Bolts_M10_3,35,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 35px visible in CAD view (< 500)
+18,Bolts_M10_2,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+19,Bolts_M10_1,4678,PRESENT,high,1.0,0.359,49.6,False,
+20,Nuts_M8_6,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+21,Nuts_M8_5,14,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 14px visible in CAD view (< 500)
+22,Nuts_M8_4,12,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 12px visible in CAD view (< 500)
+23,Nuts_M8_3,58,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 58px visible in CAD view (< 500)
+24,Nuts_M8_2,37,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 37px visible in CAD view (< 500)
+25,Nuts_M8_1,8,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 8px visible in CAD view (< 500)
+26,Bolts_M8_6,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+27,Bolts_M8_5,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
+28,Bolts_M8_4,11899,PRESENT,high,1.0,0.304,23.98,False,
+29,Bolts_M8_3,11590,PRESENT,high,1.0,0.327,12.72,False,
+30,Bolts_M8_2,12177,ABSENT,high,0.0,0.083,8.26,False,
+31,Bolts_M8_1,12327,UNCERTAIN,high,0.542,0.155,10.62,False,
+32,Box,1683870,PRESENT,low,1.0,0.235,15.14,True,large panel: judged on structural match only

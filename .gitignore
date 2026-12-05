@@ -1,0 +1,11 @@
+__pycache__/
+
+# Per-run overlay images; the single combined outputs/results_summary.jpg is committed instead
+/outputs/*/*.jpg
+
+# Assignment data (large, supplied by the company) - keep out of the repo
+/BG_*.png
+/FG_*.png
+/Mask_*.bmp
+/0000.json
+/TestCase2/
