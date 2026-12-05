@@ -30,6 +30,8 @@ All five supplied photos are shown together in `outputs/results_summary.jpg`
 (CAD on the left, real photo on the right). Rebuild it with `python make_summary.py` after
 running the five commands that fill `outputs/`; per-run reports are in `outputs/<run>/report.csv`.
 
+Problem 2 (position and dimension checks, high-level architecture): [docs/problem2_architecture.md](docs/problem2_architecture.md).
+
 ## How it works
 
 1. **Work size.** Everything runs on a copy scaled to a 2000 px long side, so thresholds carry
