@@ -12,7 +12,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -24,7 +24,7 @@
       "confidence": "low",
       "score": 1.0,
       "ncc_score": 0.359,
-      "texture_std": 10.29,
+      "texture_rel": 0.599,
       "structural": true,
       "reason": "large panel: judged on structural match only"
     },
@@ -36,7 +36,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -48,7 +48,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 14px visible in CAD view (< 500)"
     },
@@ -60,7 +60,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 8px visible in CAD view (< 500)"
     },
@@ -72,7 +72,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -84,7 +84,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 16px visible in CAD view (< 500)"
     },
@@ -96,7 +96,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 44px visible in CAD view (< 500)"
     },
@@ -108,7 +108,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 46px visible in CAD view (< 500)"
     },
@@ -120,7 +120,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -132,7 +132,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 4px visible in CAD view (< 500)"
     },
@@ -144,7 +144,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -156,7 +156,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -168,7 +168,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 25px visible in CAD view (< 500)"
     },
@@ -180,7 +180,7 @@
       "confidence": "high",
       "score": 0.146,
       "ncc_score": 0.069,
-      "texture_std": 34.71,
+      "texture_rel": 2.022,
       "structural": false,
       "reason": ""
     },
@@ -192,7 +192,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 23px visible in CAD view (< 500)"
     },
@@ -204,7 +204,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 35px visible in CAD view (< 500)"
     },
@@ -216,7 +216,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -228,7 +228,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.359,
-      "texture_std": 49.6,
+      "texture_rel": 2.889,
       "structural": false,
       "reason": ""
     },
@@ -240,7 +240,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -252,7 +252,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 14px visible in CAD view (< 500)"
     },
@@ -264,7 +264,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 12px visible in CAD view (< 500)"
     },
@@ -276,7 +276,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 58px visible in CAD view (< 500)"
     },
@@ -288,7 +288,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 37px visible in CAD view (< 500)"
     },
@@ -300,7 +300,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "only 8px visible in CAD view (< 500)"
     },
@@ -312,7 +312,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -324,7 +324,7 @@
       "confidence": "n/a",
       "score": 0.0,
       "ncc_score": 0.0,
-      "texture_std": 0.0,
+      "texture_rel": 0.0,
       "structural": false,
       "reason": "no pixels in CAD view (hidden or out of frame)"
     },
@@ -336,7 +336,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.304,
-      "texture_std": 23.98,
+      "texture_rel": 1.397,
       "structural": false,
       "reason": ""
     },
@@ -348,7 +348,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.327,
-      "texture_std": 12.72,
+      "texture_rel": 0.741,
       "structural": false,
       "reason": ""
     },
@@ -360,7 +360,7 @@
       "confidence": "high",
       "score": 0.0,
       "ncc_score": 0.083,
-      "texture_std": 8.26,
+      "texture_rel": 0.481,
       "structural": false,
       "reason": ""
     },
@@ -370,9 +370,9 @@
       "area_px": 12327,
       "status": "UNCERTAIN",
       "confidence": "high",
-      "score": 0.542,
+      "score": 0.808,
       "ncc_score": 0.155,
-      "texture_std": 10.62,
+      "texture_rel": 0.619,
       "structural": false,
       "reason": ""
     },
@@ -384,7 +384,7 @@
       "confidence": "low",
       "score": 1.0,
       "ncc_score": 0.235,
-      "texture_std": 15.14,
+      "texture_rel": 0.882,
       "structural": true,
       "reason": "large panel: judged on structural match only"
     }

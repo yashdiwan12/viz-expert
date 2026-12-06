@@ -35,7 +35,7 @@ GLOBAL_RADIUS = 60        # work px searched when centring the CAD on the photo
 LOCAL_RADIUS = 10         # work px of per-part alignment search (wider only finds noise)
 # Thresholds were set by looking at the five supplied photos: treat as a starting point.
 NCC_ABSENT, NCC_PRESENT = 0.05, 0.18   # gradient correlation with the CAD render
-TEX_ABSENT, TEX_PRESENT = 9.0, 12.0    # texture std-dev inside the part (grey levels)
+TEX_ABSENT, TEX_PRESENT = 0.50, 0.60   # texture in the part as a share of the object's overall contrast
 STRUCT_NCC_MIN = 0.10     # large panels only need a faint structural match
 
 PRESENT, ABSENT, UNCERTAIN, NOT_VERIFIABLE = "PRESENT", "ABSENT", "UNCERTAIN", "NOT_VERIFIABLE"
@@ -52,7 +52,7 @@ class PartResult:
     confidence: str
     score: float
     ncc_score: float
-    texture_std: float
+    texture_rel: float
     structural: bool
     reason: str
 
@@ -137,7 +137,7 @@ def _grad_mag(gray_f32):
 def _best_ncc(g_cad, g_real, M, box, centre, step):
     """Best normalised cross-correlation of CAD vs photo gradient maps around a part.
 
-    The comparison window is the part's mask grown by 30% of its size, so the
+    The comparison window is the part's mask grown by ~15% of its size per side, so the
     surrounding rim/outline counts too. Returns (ncc, dy, dx) of the best shift.
     """
     y0, y1, x0, x1 = box
@@ -202,6 +202,9 @@ def analyze(files, verbose=False):
     edges = cv2.Canny(g_edge, 0.66 * med, 1.33 * med)
     dt = cv2.distanceTransform((edges == 0).astype(np.uint8), cv2.DIST_L2, 3)
     g_tex = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), 2.0)
+    # Texture is judged relative to the whole object's contrast so a dim or flat-lit photo
+    # does not make every part look featureless.
+    contrast = max(float(g_tex[mask > 0].std()), 5.0)
     g_real = _grad_mag(gray.astype(np.float32))
     g_cad = _grad_mag(cv2.cvtColor(cad_w, cv2.COLOR_BGR2GRAY).astype(np.float32))
 
@@ -233,7 +236,7 @@ def analyze(files, verbose=False):
 
         inner = cv2.erode(M.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
         iy, ix = np.nonzero(inner if inner.sum() >= 5 else M)
-        tex = float(g_tex[np.clip(iy + dy, 0, size[1] - 1), np.clip(ix + dx, 0, size[0] - 1)].std())
+        tex = float(g_tex[np.clip(iy + dy, 0, size[1] - 1), np.clip(ix + dx, 0, size[0] - 1)].std()) / contrast
 
         if structural:
             score = float(np.clip((ncc - NCC_ABSENT) / (NCC_PRESENT - NCC_ABSENT), 0, 1))
@@ -251,7 +254,7 @@ def analyze(files, verbose=False):
             conf = "high" if area_native >= LOW_CONF_AREA else "low"
             reason = "" if conf == "high" else "small visible area: low confidence"
         results.append(PartResult(sid, name, area_native, status, conf, round(score, 3),
-                                  round(ncc, 3), round(tex, 2), structural, reason))
+                                  round(ncc, 3), round(tex, 3), structural, reason))
     return {"results": results, "shapes": shapes, "real": real_w, "cad": cad_w,
             "global_shift_native": (gdx / s, gdy / s), "global_shift_work": (gdy, gdx), "scale": s}
 
@@ -348,7 +351,7 @@ def main(argv=None):
     print(f"\n{'id':>3}  {'part':<34} {'area':>7}  {'status':<15} {'conf':<5} {'score':>5}   ncc   tex")
     for r in analysis["results"]:
         print(f"{r.stencil:>3}  {r.name[:34]:<34} {r.area_px:>7}  {r.status:<15} {r.confidence:<5} {r.score:>5.2f} "
-              f"{r.ncc_score:>5.2f} {r.texture_std:>5.1f}")
+              f"{r.ncc_score:>5.2f} {r.texture_rel:>5.2f}")
     print(f"\noutputs written to {out_dir}")
 
 

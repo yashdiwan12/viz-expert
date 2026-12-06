@@ -8,7 +8,7 @@ claim rests on the supplied data it says so; everything else is a design proposa
 
 | Observation from the supplied data | Consequence for Problem 2 |
 |---|---|
-| CAD view and photo are nearly registered (global shift < 10 px, scale ~1.00, rotation ~0.3 degrees) but per-part searches of +/-10 px mostly matched background clutter | A rough overlay cannot give trustworthy per-part offsets. Offsets need a real pose model, not a wider search. |
+| CAD view and photo are nearly registered (global shift < 10 px, scale 0.99-1.00, rotation under 0.5 degrees) but per-part searches of +/-10 px mostly matched background clutter | A rough overlay cannot give trustworthy per-part offsets. Offsets need a real pose model, not a wider search. |
 | Only 29 of 32 (Case 1) and 22 of 32 (Case 2) parts have any pixel in the CAD mask | One camera can never verify position of hidden parts. Multi-view is part of the design, not an extra. |
 | CAD is teal or yellow and flat-lit, the real part is grey and shiny | Comparison must use shape and structure, not colour. |
 | `TestImage2` has a bolt that is present but altered | Presence is not enough: a variant / wrong-part check is needed. |

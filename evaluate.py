@@ -29,7 +29,7 @@ def main():
                 kind = "correct" if got == want else "uncertain" if got == pc.UNCERTAIN else "wrong"
                 row[kind] += 1
                 if kind != "correct":
-                    notes.append(f"#{sid} want {want} got {got} (ncc {res[sid].ncc_score:.2f}, tex {res[sid].texture_std:.1f})")
+                    notes.append(f"#{sid} want {want} got {got} (ncc {res[sid].ncc_score:.2f}, tex {res[sid].texture_rel:.2f})")
         for k in tot:
             tot[k] += row[k]
         print(f"{t['case']}/{t['real']:<24} correct {row['correct']:>2}  uncertain {row['uncertain']:>2}  wrong {row['wrong']:>2}")

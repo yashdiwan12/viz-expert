@@ -38,15 +38,17 @@ Problem 2 (position and dimension checks, high-level architecture): [docs/proble
    across photos of different resolution.
 2. **Alignment.** The CAD view and the photo are only roughly registered. The outline of all
    mask regions is slid over the photo's edge map to find one global shift (found to be under
-   10 px here; scale and rotation fits were ~1.00 and ~0.3 degrees). Each part then gets a
+   10 px on both scenes; in an exploratory similarity fit, scale came out 0.99-1.00 and rotation
+   under 0.5 degrees, so a plain translation was kept). Each part then gets a
    small ±10 px search around it. Wider searches were tried and only matched background clutter.
 3. **Per-part cues** (both ignore colour, since the CAD is teal/yellow and the real part is grey):
    - **Structure:** normalised cross-correlation between the CAD render's gradient map and the
      photo's gradient map, in a window around the part's mask (hex outlines, washer rims).
-   - **Texture:** standard deviation of intensity inside the part. A missing bolt leaves flat paint.
+   - **Texture:** standard deviation of intensity inside the part, as a share of the whole object's
+     contrast so that dim or low-contrast photos are not penalised. A missing bolt leaves flat paint.
 4. **Verdict.**
-   - ABSENT: structure < 0.05 or texture < 9
-   - PRESENT: structure >= 0.18 and texture >= 12
+   - ABSENT: structure < 0.05 or texture < 0.50
+   - PRESENT: structure >= 0.18 and texture >= 0.60
    - UNCERTAIN: anything in between (the tool declines to commit)
    - NOT_VERIFIABLE: fewer than 500 px visible in the CAD view, or none at all.
      The JSON lists 32 parts but only 29 (Case 1) / 22 (Case 2) have any pixels in the mask,
@@ -65,12 +67,27 @@ Labels are in `eval/ground_truth.json` (what I know is true of each photo). 52 l
 | wrong | 0 |
 
 - Case 1, erased top-right bolt: washer 10 and head 24 both reported ABSENT.
-- Case 2, two missing plate bolts: #30 ABSENT, #31 UNCERTAIN (texture 10.6 is just above the
+- Case 2, two missing plate bolts: #30 ABSENT, #31 UNCERTAIN (relative texture 0.62 is just above the
   absent cut-off), and the two bolts that are present are PRESENT.
 - Case 1, altered top-right bolt (`TestImage2`): counted as present for this task; its scores drop
   clearly versus the baseline (structure 0.36 -> 0.14 on the washer) and it ends up UNCERTAIN.
   Telling a wrong or modified part from the right one is the Problem 2 question.
 - Case 1, defaced top-left head (`TestImage3`): UNCERTAIN, as intended.
+
+## Robustness checks run on Case 1
+
+Each row re-runs the tool on a modified copy of `BG_00.png`; the 13 non-panel verifiable parts are counted.
+
+| Input | Present | Uncertain | Absent |
+|---|---|---|---|
+| original (control) | 10 | 3 | 0 |
+| brightness x0.4 to x1.4, contrast x0.5, darker + blur | 10-11 | 2-3 | 0 |
+| photo shifted 8, 20 or 40 px | same as control | | |
+| half or quarter resolution, JPEG quality 30 | same as control (+-1) | | |
+| blank grey image, pure noise, wrong scene (Case 2 photo) | 0 | 0 | 13 |
+
+An earlier version judged texture in absolute grey levels and turned present bolts into
+ABSENT at x0.4 brightness; this table is after switching to contrast-relative texture.
 
 ## Limitations (read before trusting a number)
 
@@ -83,4 +100,6 @@ Labels are in `eval/ground_truth.json` (what I know is true of each photo). 52 l
 - Small and heavily occluded parts cannot be judged; they are listed as NOT_VERIFIABLE.
 - Alignment is translation only. A different camera pose or strong perspective error would need
   a fitted homography.
+- It expects a real photograph. Fed the clean CAD render itself as the "photo", only 4 of 14 parts
+  come out PRESENT, because smooth synthetic shading has no grain for the texture cue to see.
 - No check that a present part is the *right* part or in the right place (Problem 2).
