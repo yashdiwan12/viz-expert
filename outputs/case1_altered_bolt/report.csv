@@ -1,33 +1,33 @@
 stencil,name,area_px,status,confidence,score,ncc_score,texture_rel,structural,reason
 1,side_cover,361,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 361px visible in CAD view (< 500)
-2,box,2672410,PRESENT,low,0.824,0.157,0.93,True,large panel: judged on structural match only
+2,box,2672410,PRESENT,low,0.824,0.157,0.952,True,large panel: judged on structural match only
 3,slanted_plate,8,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 8px visible in CAD view (< 500)
 4,small_washer_2,20,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 20px visible in CAD view (< 500)
 5,small_washer_1,24,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 24px visible in CAD view (< 500)
-6,large_washer_5,14046,PRESENT,high,1.0,0.25,0.632,False,
-7,large_washer_4,25365,PRESENT,high,1.0,0.273,0.918,False,
-8,large_washer_3,12456,PRESENT,high,1.0,0.24,1.232,False,
-9,large_washer_2,17094,PRESENT,high,1.0,0.232,1.145,False,
-10,large_washer_1,23442,UNCERTAIN,high,0.72,0.144,0.633,False,
+6,large_washer_5,14046,PRESENT,high,1.0,0.25,0.647,False,
+7,large_washer_4,25365,PRESENT,high,1.0,0.273,0.94,False,
+8,large_washer_3,12456,PRESENT,high,1.0,0.24,1.262,False,
+9,large_washer_2,17094,PRESENT,high,1.0,0.232,1.173,False,
+10,large_washer_1,23442,UNCERTAIN,high,0.72,0.144,0.648,False,
 11,M10_nuts_5,12,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 12px visible in CAD view (< 500)
 12,M10_nuts_4,12,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 12px visible in CAD view (< 500)
 13,M10_nuts_3,52,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 52px visible in CAD view (< 500)
 14,M10_nuts_2,4,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 4px visible in CAD view (< 500)
 15,M10_nuts_1,4,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 4px visible in CAD view (< 500)
-16,M8_nuts_3,6523,PRESENT,high,1.0,0.381,1.568,False,
+16,M8_nuts_3,6523,PRESENT,high,1.0,0.381,1.606,False,
 17,M8_nuts_6,16,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 16px visible in CAD view (< 500)
 18,M8_nuts_5,4,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 4px visible in CAD view (< 500)
 19,M8_nuts_4,8,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 8px visible in CAD view (< 500)
 20,M8_nuts_1,48,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 48px visible in CAD view (< 500)
 21,M8_nuts_2,8,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 8px visible in CAD view (< 500)
-22,hex nut style 1 gradeab_iso-7_BRep_1.019,20280,UNCERTAIN,high,0.881,0.164,1.316,False,
-23,hex nut style 1 gradeab_iso-7_BRep_1.020,24791,UNCERTAIN,high,0.836,0.159,1.057,False,
-24,hex nut style 1 gradeab_iso-7_BRep_1.021,30709,UNCERTAIN,high,0.84,0.159,1.224,False,
-25,hex nut style 1 gradeab_iso-7_BRep_1.017,31404,PRESENT,high,1.0,0.241,0.968,False,
-26,hex nut style 1 gradeab_iso-7_BRep_1.018,20114,UNCERTAIN,high,0.6,0.128,0.927,False,
-27,hex nut style 1 gradeab_iso-7_BRep_1.003,2983,PRESENT,high,1.0,0.276,0.977,False,
+22,hex nut style 1 gradeab_iso-7_BRep_1.019,20280,UNCERTAIN,high,0.881,0.164,1.348,False,
+23,hex nut style 1 gradeab_iso-7_BRep_1.020,24791,UNCERTAIN,high,0.836,0.159,1.082,False,
+24,hex nut style 1 gradeab_iso-7_BRep_1.021,30709,UNCERTAIN,high,0.84,0.159,1.254,False,
+25,hex nut style 1 gradeab_iso-7_BRep_1.017,31404,PRESENT,high,1.0,0.241,0.991,False,
+26,hex nut style 1 gradeab_iso-7_BRep_1.018,20114,UNCERTAIN,high,0.6,0.128,0.949,False,
+27,hex nut style 1 gradeab_iso-7_BRep_1.003,2983,PRESENT,high,1.0,0.276,1.001,False,
 28,hex nut style 1 gradeab_iso-7_BRep_1.004,8,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,only 8px visible in CAD view (< 500)
 29,hex nut style 1 gradeab_iso-7_BRep_1.001,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
 30,hex nut style 1 gradeab_iso-7_BRep_1.002,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
 31,hex nut style 1 gradeab_iso-7_BRep_1.027,0,NOT_VERIFIABLE,n/a,0.0,0.0,0.0,False,no pixels in CAD view (hidden or out of frame)
-32,hex nut style 1 gradeab_iso-7_BRep_1.028,5604,PRESENT,high,1.0,0.611,1.806,False,
+32,hex nut style 1 gradeab_iso-7_BRep_1.028,5604,PRESENT,high,1.0,0.611,1.849,False,

@@ -24,7 +24,7 @@
       "confidence": "low",
       "score": 1.0,
       "ncc_score": 0.359,
-      "texture_rel": 0.599,
+      "texture_rel": 0.632,
       "structural": true,
       "reason": "large panel: judged on structural match only"
     },
@@ -180,7 +180,7 @@
       "confidence": "high",
       "score": 0.146,
       "ncc_score": 0.069,
-      "texture_rel": 2.022,
+      "texture_rel": 2.133,
       "structural": false,
       "reason": ""
     },
@@ -228,7 +228,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.359,
-      "texture_rel": 2.889,
+      "texture_rel": 3.048,
       "structural": false,
       "reason": ""
     },
@@ -336,7 +336,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.304,
-      "texture_rel": 1.397,
+      "texture_rel": 1.474,
       "structural": false,
       "reason": ""
     },
@@ -348,7 +348,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.327,
-      "texture_rel": 0.741,
+      "texture_rel": 0.782,
       "structural": false,
       "reason": ""
     },
@@ -356,11 +356,11 @@
       "stencil": 30,
       "name": "Bolts_M8_2",
       "area_px": 12177,
-      "status": "ABSENT",
+      "status": "UNCERTAIN",
       "confidence": "high",
-      "score": 0.0,
+      "score": 0.076,
       "ncc_score": 0.083,
-      "texture_rel": 0.481,
+      "texture_rel": 0.508,
       "structural": false,
       "reason": ""
     },
@@ -372,7 +372,7 @@
       "confidence": "high",
       "score": 0.808,
       "ncc_score": 0.155,
-      "texture_rel": 0.619,
+      "texture_rel": 0.653,
       "structural": false,
       "reason": ""
     },
@@ -384,7 +384,7 @@
       "confidence": "low",
       "score": 1.0,
       "ncc_score": 0.235,
-      "texture_rel": 0.882,
+      "texture_rel": 0.93,
       "structural": true,
       "reason": "large panel: judged on structural match only"
     }

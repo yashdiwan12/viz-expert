@@ -32,10 +32,19 @@ running the five commands that fill `outputs/`; per-run reports are in `outputs/
 
 Problem 2 (position and dimension checks, high-level architecture): [docs/problem2_architecture.md](docs/problem2_architecture.md).
 
+**Data.** The company's images are not in this repo. Put each case (photo, CAD render, mask, JSON)
+in a folder and pass it as `<case_folder>`; the examples above assume the supplied layout.
+**Stack.** Python 3 with OpenCV and NumPy only, no machine-learning models (developed on Python 3.14,
+OpenCV 4.13, Windows).
+
+**How this maps to the brief.** Problem 1: every part in the JSON gets a status, and the overlays
+highlight present parts (green) and absent parts (red) on both the real and the CAD image.
+Problem 2: the architecture document.
+
 ## How it works
 
-1. **Work size.** Everything runs on a copy scaled to a 2000 px long side, so thresholds carry
-   across photos of different resolution.
+1. **Work size.** Everything runs on a copy scaled to a 2000 px long side, so thresholds do not
+   depend on a photo's native resolution (checked by down- and up-scaling one photo).
 2. **Alignment.** The CAD view and the photo are only roughly registered. The outline of all
    mask regions is slid over the photo's edge map to find one global shift (found to be under
    10 px on both scenes; in an exploratory similarity fit, scale came out 0.99-1.00 and rotation
@@ -58,21 +67,28 @@ Problem 2 (position and dimension checks, high-level architecture): [docs/proble
 
 ## Results on the supplied data
 
-Labels are in `eval/ground_truth.json` (what I know is true of each photo). 52 labelled part-verdicts:
+Labels are in `eval/ground_truth.json` (what I know is true of each photo; the unmodified Case 1
+photo is assumed complete). 52 labelled part-verdicts:
 
 | | count |
 |---|---|
-| correct | 35 |
-| uncertain (declined) | 17 |
+| correct | 34 |
+| uncertain (declined) | 18 |
 | wrong | 0 |
 
+"Wrong" means a confident wrong call (PRESENT for a missing part or ABSENT for a present one);
+the tool declines with UNCERTAIN instead of guessing when the evidence is weak.
+
 - Case 1, erased top-right bolt: washer 10 and head 24 both reported ABSENT.
-- Case 2, two missing plate bolts: #30 ABSENT, #31 UNCERTAIN (relative texture 0.62 is just above the
-  absent cut-off), and the two bolts that are present are PRESENT.
+- Case 2, two missing plate bolts (#30, #31): **both reported UNCERTAIN, not ABSENT.** The two plate
+  bolts that are present are PRESENT. #30 is the closest call: its relative texture is 0.51 against
+  the 0.50 ABSENT cut-off; #31 has structure 0.15, between the 0.05 and 0.18 cut-offs. The tool
+  flags both for a human look but does not confirm them missing. The side bolt #15 is also UNCERTAIN.
 - Case 1, altered top-right bolt (`TestImage2`): counted as present for this task; its scores drop
   clearly versus the baseline (structure 0.36 -> 0.14 on the washer) and it ends up UNCERTAIN.
   Telling a wrong or modified part from the right one is the Problem 2 question.
-- Case 1, defaced top-left head (`TestImage3`): UNCERTAIN, as intended.
+- Case 1, defaced top-left head (`TestImage3`): the head (#25) is UNCERTAIN, a reasonable outcome for a
+  damaged but present part.
 
 ## Robustness checks run on Case 1
 
@@ -82,12 +98,14 @@ Each row re-runs the tool on a modified copy of `BG_00.png`; the 13 non-panel ve
 |---|---|---|---|
 | original (control) | 10 | 3 | 0 |
 | brightness x0.4 to x1.4, contrast x0.5, darker + blur | 10-11 | 2-3 | 0 |
-| photo shifted 8, 20 or 40 px | same as control | | |
-| half or quarter resolution, JPEG quality 30 | same as control (+-1) | | |
+| photo shifted 8, 20 or 40 px | 10 | 3 | 0 |
+| half or quarter resolution (downscaled then restored), JPEG quality 30 | 10-11 | 2-3 | 0 |
 | blank grey image, pure noise, wrong scene (Case 2 photo) | 0 | 0 | 13 |
 
-An earlier version judged texture in absolute grey levels and turned present bolts into
-ABSENT at x0.4 brightness; this table is after switching to contrast-relative texture.
+Two defects were found and fixed while building this table: texture was judged in absolute grey
+levels (present bolts turned ABSENT at x0.4 brightness), and the contrast normaliser was measured
+under an unaligned silhouette (a shifted photo flipped the weakest present part to ABSENT). The
+numbers above are from the fixed code.
 
 ## Limitations (read before trusting a number)
 
@@ -95,6 +113,9 @@ ABSENT at x0.4 brightness; this table is after switching to contrast-relative te
   optimistic. There is no held-out photo.
 - Three of the five photos are edits of one scene (and the erase is perfectly flat, which is
   easier than a real missing bolt). Only Case 2 is a genuinely different scene.
+- **The Case 2 missing bolts are not confirmed ABSENT.** #30 sat on the cut-off (0.48 to 0.51) and
+  flipped between ABSENT and UNCERTAIN when I fixed the normaliser bug above. I did not move the
+  threshold to restore it, because that would be fitting the cut-off to the one image it fails on.
 - Several present bolts (e.g. #22, #23, #26) are UNCERTAIN: the shiny real bolt heads correlate
   weakly with the dark CAD render.
 - Small and heavily occluded parts cannot be judged; they are listed as NOT_VERIFIABLE.

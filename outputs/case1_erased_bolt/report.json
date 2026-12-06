@@ -24,7 +24,7 @@
       "confidence": "low",
       "score": 0.784,
       "ncc_score": 0.152,
-      "texture_rel": 0.955,
+      "texture_rel": 0.98,
       "structural": true,
       "reason": "large panel: judged on structural match only"
     },
@@ -72,7 +72,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.25,
-      "texture_rel": 0.657,
+      "texture_rel": 0.674,
       "structural": false,
       "reason": ""
     },
@@ -84,7 +84,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.273,
-      "texture_rel": 0.954,
+      "texture_rel": 0.979,
       "structural": false,
       "reason": ""
     },
@@ -96,7 +96,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.24,
-      "texture_rel": 1.28,
+      "texture_rel": 1.314,
       "structural": false,
       "reason": ""
     },
@@ -108,7 +108,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.232,
-      "texture_rel": 1.19,
+      "texture_rel": 1.222,
       "structural": false,
       "reason": ""
     },
@@ -120,7 +120,7 @@
       "confidence": "high",
       "score": 0.0,
       "ncc_score": -0.099,
-      "texture_rel": 0.041,
+      "texture_rel": 0.042,
       "structural": false,
       "reason": ""
     },
@@ -192,7 +192,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.381,
-      "texture_rel": 1.629,
+      "texture_rel": 1.673,
       "structural": false,
       "reason": ""
     },
@@ -264,7 +264,7 @@
       "confidence": "high",
       "score": 0.881,
       "ncc_score": 0.164,
-      "texture_rel": 1.367,
+      "texture_rel": 1.404,
       "structural": false,
       "reason": ""
     },
@@ -276,7 +276,7 @@
       "confidence": "high",
       "score": 0.836,
       "ncc_score": 0.159,
-      "texture_rel": 1.098,
+      "texture_rel": 1.128,
       "structural": false,
       "reason": ""
     },
@@ -288,7 +288,7 @@
       "confidence": "high",
       "score": 0.0,
       "ncc_score": -0.056,
-      "texture_rel": 0.032,
+      "texture_rel": 0.033,
       "structural": false,
       "reason": ""
     },
@@ -300,7 +300,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.241,
-      "texture_rel": 1.006,
+      "texture_rel": 1.033,
       "structural": false,
       "reason": ""
     },
@@ -312,7 +312,7 @@
       "confidence": "high",
       "score": 0.6,
       "ncc_score": 0.128,
-      "texture_rel": 0.963,
+      "texture_rel": 0.989,
       "structural": false,
       "reason": ""
     },
@@ -324,7 +324,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.276,
-      "texture_rel": 1.016,
+      "texture_rel": 1.043,
       "structural": false,
       "reason": ""
     },
@@ -384,7 +384,7 @@
       "confidence": "high",
       "score": 1.0,
       "ncc_score": 0.611,
-      "texture_rel": 1.877,
+      "texture_rel": 1.927,
       "structural": false,
       "reason": ""
     }

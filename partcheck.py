@@ -202,15 +202,17 @@ def analyze(files, verbose=False):
     edges = cv2.Canny(g_edge, 0.66 * med, 1.33 * med)
     dt = cv2.distanceTransform((edges == 0).astype(np.uint8), cv2.DIST_L2, 3)
     g_tex = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), 2.0)
-    # Texture is judged relative to the whole object's contrast so a dim or flat-lit photo
-    # does not make every part look featureless.
-    contrast = max(float(g_tex[mask > 0].std()), 5.0)
     g_real = _grad_mag(gray.astype(np.float32))
     g_cad = _grad_mag(cv2.cvtColor(cad_w, cv2.COLOR_BGR2GRAY).astype(np.float32))
 
     gdy, gdx = estimate_global_shift(mask, dt)
     if verbose:
         print(f"global CAD->photo shift: dx={gdx / s:+.0f}px dy={gdy / s:+.0f}px (native)")
+
+    # Texture is judged relative to the whole object's contrast (measured under the aligned
+    # silhouette) so a dim or flat-lit photo does not make every part look featureless.
+    sy, sx = np.nonzero(mask > 0)
+    contrast = max(float(g_tex[np.clip(sy + gdy, 0, size[1] - 1), np.clip(sx + gdx, 0, size[0] - 1)].std()), 5.0)
 
     frame_area = size[0] * size[1]
     results, shapes = [], {}
